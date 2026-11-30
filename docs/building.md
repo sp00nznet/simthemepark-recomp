@@ -48,6 +48,10 @@ build\simthemepark.exe --headless --run --watchdog 180 --record run.mp4 ^
 | Flag | |
 |---|---|
 | `--run` | enter the game (without it: map, bind and stop) |
+| `--classic` | the original window: no presenter, no `--res` from the ini, no pad |
+| `--res WxH` | the game's resolution for this run: 512x384, 640x480, 800x600, 1024x768, 1280x1024 or 1600x1200 (`[display] resolution` in `simthemepark.ini` keeps one) |
+| `--fullscreen`, `--windowed`, `--scale NAME`, `--look natural\|vivid`, `--vsync 0\|1`, `--gdi`, `--no-pad` | the presenter's (pcrecomp `docs/PRESENT.md`) |
+| `--fps` | a frame rate line every 10 seconds |
 | `--headless` | a private desktop that is never shown (works over RDP); muted unless `PCRECOMP_MUTE=0` |
 | `--mute` | mute the audio session (`PCRECOMP_MUTE=1`; Windows remembers it per program, `PCRECOMP_MUTE=0` restores it) |
 | `--shot S FILE.bmp` | the presented frame at S seconds (up to 16) |
@@ -62,7 +66,8 @@ build\simthemepark.exe --headless --run --watchdog 180 --record run.mp4 ^
 
 `PCRECOMP` (Python) and `-DPCRECOMP=` (CMake, through
 `set CMAKE_ARGS=...`) point at another toolkit checkout. The generated C
-builds at `/Od` (about a minute); `-DPCRECOMP_GEN_OPT=ON` builds it at `/O2`
-(over 30 minutes, and today that build draws no 3D). On the farm:
-`netlab build simthemepark-recomp`. What the game needed, in order, is
+builds at `/O2` by default (with MSVC over half an hour, with clang-cl on the
+farm about a minute); `-DPCRECOMP_GEN_OPT=OFF` builds it at `/Od` in a minute
+or two, at about a seventh of the speed. On the farm:
+`netlab build simthemepark-recomp --slot simthemepark -- -DPCRECOMP_GEN_OPT=ON`. What the game needed, in order, is
 [docs/bringup.md](docs/bringup.md).

@@ -150,8 +150,17 @@ too until one runs with `PCRECOMP_MUTE=0`, which sets it back to full.
 
 ## Speed and /O2
 
-At `/Od` the front end runs at about 7 frames a second (1,216 frames in a
-166-second recording). An `/O2` build (over 30 minutes to compile, three
-chunks take most of it) draws the menus but no 3D scene: a white background.
-Something in the lifted code behaves differently once optimized; not chased
-yet.
+At `/Od` the front end runs at 5-6 frames a second. The generated C is now
+built at `/O2` by default, and the front end runs at 39-43 (testbox2, 8 vCPU,
+`--headless --fps`).
+
+An earlier `/O2` build was noted as drawing "the menus but no 3D scene: a
+white background". That turned out to be the game's own state while an island
+loads: the 3D scene is not drawn for about 0.7 s, and the `/Od` build shows it
+too. Counted over every presented frame, 0.1-0.3% of frames are white in every
+build: `/Od`; clang-cl `/O2` with and without `-fwrapv`; and the original MSVC
+`/O2` exe. A screenshot taken at the wrong moment catches one. The search for
+signed-overflow hazards did find real undefined behavior in the lifted C:
+9,960 `imul`s multiplied as `int32_t`, and `neg` and `idiv` built the same way.
+MSVC has no `-fwrapv` to cover them, so pcrecomp now lifts them unsigned
+([#234](https://github.com/sp00nznet/pcrecomp/pull/234)).

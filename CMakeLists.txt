@@ -21,6 +21,11 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 set(PCRECOMP "${CMAKE_SOURCE_DIR}/../pcrecomp" CACHE PATH "pcrecomp checkout")
+# The generated C optimised (/O2) by default: the front end runs at about 40
+# frames a second instead of 6. It is slow to compile with MSVC (over half an
+# hour; about a minute with clang-cl on the farm); -DPCRECOMP_GEN_OPT=OFF
+# builds it at /Od in a minute or two.
+set(PCRECOMP_GEN_OPT ON CACHE BOOL "optimise the generated C (slow to compile)")
 include(${PCRECOMP}/cmake/pcrecomp_gen.cmake)
 
 add_executable(simthemepark
@@ -30,8 +35,6 @@ add_executable(simthemepark
   ${PCRECOMP}/runtime/recomp32/image_loader.c
   ${PCRECOMP}/runtime/recomp32/recomp_trace.c
 )
-# The generated C at /Od: 34,000 functions build in minutes, not the better
-# part of an hour (-DPCRECOMP_GEN_OPT=ON for /O2).
 pcrecomp_gen_sources(simthemepark)
 target_include_directories(simthemepark PRIVATE
   src/runtime src/recomp/gen ${PCRECOMP}/runtime/native32 ${PCRECOMP}/runtime/recomp32)
@@ -45,6 +48,11 @@ target_link_options(simthemepark PRIVATE /BASE:0x60000000 /FIXED:NO /DYNAMICBASE
                                          /MANIFESTUAC:NO /MAP)
 set_source_files_properties(src/runtime/host.c PROPERTIES COMPILE_OPTIONS "/W3")
 target_link_libraries(simthemepark PRIVATE user32 gdi32 kernel32 winmm advapi32)
+
+# The window: pcrecomp's shared presenter (docs/PRESENT.md), fed the frames the
+# game blits to its window (native32_on_present_take, host.c). --classic: none of it.
+include(${PCRECOMP}/cmake/pcrecomp_present.cmake)
+pcrecomp_present(simthemepark)
 
 option(STP_TRACE "record a ring buffer of lifted function entries" OFF)
 if(STP_TRACE)

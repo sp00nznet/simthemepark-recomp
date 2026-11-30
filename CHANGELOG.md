@@ -6,6 +6,28 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- The remaster (on by default; `--classic` gives the original window). The
+  window is pcrecomp's shared presenter, fed the frames the game blits to its
+  window (`native32_on_present_take`). It is resizable and scaled (F12), with
+  vivid color (F9), borderless fullscreen (F11, Alt+Enter), the F10 settings
+  menu and `simthemepark.ini`.
+- The game's own resolutions, 512x384 to 1600x1200: `--res WxH`,
+  `[display] resolution`, or F10's Resolution menu. They are set in
+  `dialog.tcf`'s engine flags, as the original launcher did.
+- An Xbox controller: the left stick is the pointer, A and B the mouse buttons,
+  the d-pad the arrow keys, Start is Esc (through `SendInput`: the game reads
+  only DirectInput).
+- `--fps`: a frame rate line every 10 seconds.
+
+### Changed
+- The generated C is built at `/O2` by default: the front end runs at 39-43
+  frames a second instead of 5-6. `-DPCRECOMP_GEN_OPT=OFF` for `/Od`.
+- The "/O2 draws no 3D" note was wrong: the white background is the game's
+  own island-load state, which `/Od` shows too ([docs/bringup.md](docs/bringup.md)).
+  The lift's signed-overflow sites are wrapping now (pcrecomp #234).
+- `installer.yml` runs by hand only while the repository is private.
+
 ## [0.1.0] - 2026-11-20
 
 ### Changed
