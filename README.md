@@ -1,5 +1,12 @@
 # Sim Theme Park — Static Recompilation
 
+> **This effort continues in [cpressland/tpw-recomp](https://github.com/cpressland/tpw-recomp).**
+> Sim Theme Park is Theme Park World's US release, and the same 2.0 executable.
+> Support for the American release and a Windows build have been contributed
+> there ([PR #25](https://github.com/cpressland/tpw-recomp/pull/25)). This repository stays
+> up as it is but is no longer developed. Thanks to Chris Pressland
+> ([#2](https://github.com/sp00nznet/simthemepark-recomp/issues/2)).
+
 Static recompilation of **Sim Theme Park** (Bullfrog / Electronic Arts, 1999;
 *Theme Park World* outside North America) from its shipping Windows executable,
 the US Gold Edition 2.0 `tp.exe`, to native C. No emulator and no wrapper DLLs:
